@@ -1,1 +1,206 @@
-@AGENTS.md
+# CLAUDE.md — Živinarska farma Laće
+
+Single-page cinematic site for a real Serbian egg farm (Tešica, near Aleksinac).
+B2B: the visitor is a shop owner, bakery, distributor or restaurateur looking for
+regular wholesale egg delivery.
+
+**Site language is Serbian (Latin script). Never translate UI copy to English.**
+
+---
+
+## Content — source of truth
+
+All copy, FAQ, meta tags, form fields and JSON-LD live in `docs/lace-sadrzaj-seo.md`.
+
+- **Never invent, paraphrase or "improve" copy.** Use it verbatim.
+- Anything marked `[POTVRDITI]` is unconfirmed — do not publish it. Leave a visible
+  `TODO` comment in the code instead of guessing a value.
+- **Never add claims about egg class, size, certification, housing method, organic
+  status, or nutritional content.** Food claims are regulated. If a section feels
+  thin, tell me — do not fill it.
+
+---
+
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js (App Router), TypeScript |
+| Styling | Tailwind + CSS variables |
+| Components | shadcn/ui |
+| Scroll | Lenis + GSAP ScrollTrigger |
+| State animation | Motion (`motion`, not `framer-motion`) |
+| Package manager | **npm** — never pnpm, never bun |
+
+Do not add libraries without asking. Especially: no Three.js / React Three Fiber.
+The "3D" feel comes from a canvas frame sequence, not WebGL.
+
+---
+
+## Design tokens
+
+Defined once in `app/globals.css` under `@theme`. **Never hardcode a hex value in a
+component.** If you need a colour that isn't here, stop and ask.
+
+```css
+--color-ink:        #0F0D0B;  /* hero / dark sections */
+--color-cream:      #FAF7F0;  /* body background */
+--color-surface:    #F2EDE3;  /* cards, alternating bands */
+--color-border:     #E3DACB;
+--color-text:       #1A1714;
+--color-muted:      #5A524A;
+--color-accent:     #D98E22;  /* yolk amber */
+--color-accent-deep:#B57216;  /* hover / pressed */
+/* swap option: --color-accent: #2E5233 (deep field green) */
+```
+
+**Accent discipline:** amber appears on CTAs, active states, counters, the map
+highlight and the scroll progress indicator. Nowhere else. If more than ~5% of a
+viewport is amber, it's overused.
+
+### Typography
+
+- Display: **Fraunces** (serif) — headings, the hero lockup, numbers
+- Body: **Manrope** (sans) — everything else
+- Load via `next/font/google` with `subsets: ['latin', 'latin-ext']`
+
+**Serbian diacritics are mandatory:** č ć š ž đ Č Ć Š Ž Đ must render correctly in
+both fonts. Verify visually before building anything else. If a glyph is missing,
+stop and tell me — do not substitute a fallback silently.
+
+---
+
+## Page structure
+
+Single page, sections in this order:
+
+1. Hero — scroll-scrubbed canvas frame sequence
+2. Proces (5 steps) — pinned, one step per scroll beat
+3. Kvalitet — three cards, staggered reveal
+4. Hladnjača / pakovanje — parallax stills + short clip
+5. Isporuka — animated SVG map of Serbia, cities light up on scroll
+6. Tradicija — parallax stills, counters
+7. Recenzije — horizontal scroll
+8. FAQ — accordion
+9. Kontakt — form, Google map embed, click-to-call
+
+Persistent on mobile: sticky bottom bar with the phone number. Always visible.
+Roughly half the leads for this kind of business arrive by phone, not by form.
+
+---
+
+## Animation rules
+
+**One element, one tool.** GSAP and Motion both write to `style` — if both touch the
+same element you get flicker that is very hard to debug.
+
+- **GSAP + ScrollTrigger** — anything tied to scroll position: the hero scrub, pinned
+  sections, the SVG map, counters, the progress indicator.
+- **Motion** — anything tied to component state: hover, mount/unmount, accordion,
+  form transitions.
+- **Lenis** — smooth scroll, wired to ScrollTrigger via `lenis.on('scroll', ScrollTrigger.update)`.
+
+Never animate `top`/`left`/`width`/`height`. Only `transform` and `opacity`.
+
+### `prefers-reduced-motion` — mandatory, not optional
+
+Every scroll animation needs a fallback. Under reduced motion: no scrub, no pinning,
+no parallax. The hero shows a static poster frame, sections simply appear. The site
+must be fully readable and fully usable with all motion disabled.
+
+---
+
+## The hero scrub
+
+The one technique that makes or breaks this site.
+
+- Frames extracted from video to WebP, **not** a `<video>` element with `currentTime`
+  — that stutters badly in Safari.
+- Target: ~100–120 frames, 1280px wide, WebP q70
+- Path convention: `public/frames/hero/hero-0001.webp`
+- Preload all frames before the hero becomes interactive, behind a loader with a real
+  progress percentage. The loader is a design element, not an apology.
+- Draw to `<canvas>`, never mount 120 `<img>` tags.
+- **Mobile (<768px): no scrub.** Static poster image or a short muted autoplay loop.
+  Do not ship a 6MB frame sequence to a phone on mobile data.
+
+---
+
+## Assets
+
+- Client photographs live in `public/img/`. They are real — never replace them with
+  stock or AI-generated imagery.
+- **Never use Google Street View or Google Maps imagery** as a site asset or as input
+  to any generator. Embedding the map widget in the contact section is fine.
+- All images WebP, with explicit `width`/`height` to prevent CLS.
+- Alt text comes from `docs/lace-sadrzaj-seo.md` §12.
+- Logo: `public/logo.svg` only. No PNG in the hero or loader.
+
+---
+
+## Video generation — hard rule
+
+**Never call the Higgsfield MCP. Never generate video or images.**
+
+The credit budget is finite and managed outside this project. Video clips are
+produced separately and dropped into `public/video/` and `public/frames/` as
+finished files. If an asset is missing, use a placeholder and tell me which one —
+do not generate a replacement.
+
+---
+
+## Verification — MANDATORY
+
+chrome-devtools MCP is available. **Never report a UI change complete based on code
+you just wrote.** Reading your own diff is not verification.
+
+After every visual change:
+1. Screenshot at 1440px
+2. Screenshot at 375px
+3. Check the console for errors
+4. For scroll work: screenshot at three scroll positions, confirm the animation
+   actually advances
+5. `npm run build` and typecheck must pass
+
+If a screenshot doesn't match what you intended, say so before moving on.
+
+---
+
+## Performance budget
+
+- Lighthouse: Performance ≥ 85 mobile, Accessibility ≥ 95, SEO 100
+- LCP < 2.5s on the hero
+- CLS < 0.05
+- Hero frame sequence total ≤ 6MB, everything else ≤ 2MB
+- Every animated section must hold 60fps on a mid-range laptop
+
+Measure with chrome-devtools before claiming any of this.
+
+---
+
+## Accessibility
+
+- WCAG AA contrast on every section, including amber on cream and cream on ink
+- Full keyboard navigation with visible focus rings
+- Form inputs have real `<label>` elements, never placeholder-as-label
+- FAQ accordion needs correct ARIA
+- Phone number is a real `tel:` link everywhere it appears
+
+---
+
+## Working style
+
+- Plan mode first for anything larger than a one-line fix.
+- One section = one task = one commit.
+- Never touch a section I didn't ask about.
+- When something is broken: reproduce it in the browser, tell me the cause, and wait
+  for approval before changing anything. Diagnosis and treatment are separate steps.
+
+### Commit format
+
+```
+feat: add scroll-scrubbed hero frame sequence
+fix: map section overflowing at 375px
+chore: wire Lenis to ScrollTrigger
+style: tighten process section spacing to tokens
+```
