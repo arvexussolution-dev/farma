@@ -50,20 +50,22 @@ Defined once in `app/globals.css` under `@theme`. **Never hardcode a hex value i
 component.** If you need a colour that isn't here, stop and ask.
 
 ```css
---color-ink:        #0F0D0B;  /* hero / dark sections */
---color-cream:      #FAF7F0;  /* body background */
---color-surface:    #F2EDE3;  /* cards, alternating bands */
---color-border:     #E3DACB;
---color-text:       #1A1714;
---color-muted:      #5A524A;
---color-accent:     #D98E22;  /* yolk amber */
---color-accent-deep:#B57216;  /* hover / pressed */
+--color-forest:      #004518;  /* brand green — hero, dark sections */
+--color-forest-deep: #002F10;  /* deeper green for layering */
+--color-cream:       #FAF7F0;  /* body background */
+--color-surface:     #F2EDE3;  /* cards, alternating bands */
+--color-border:      #E3DACB;
+--color-text:        #14180F;
+--color-muted:       #5A5A4E;
+--color-accent:      #F78B0D;  /* brand orange — fills, buttons, graphics */
+--color-accent-text: #A35A06;  /* orange TEXT on cream — WCAG AA safe */
 /* swap option: --color-accent: #2E5233 (deep field green) */
 ```
 
-**Accent discipline:** amber appears on CTAs, active states, counters, the map
-highlight and the scroll progress indicator. Nowhere else. If more than ~5% of a
-viewport is amber, it's overused.
+**Accent discipline:** brand orange `#F78B0D` is bright and fails WCAG AA as text
+on cream. Use it for fills, button backgrounds, icons and graphics — never as body
+or link text. For orange text on a light background use `--color-accent-text`.
+CTA buttons: orange background with `--color-text` on top, not white.
 
 ### Typography
 
