@@ -20,7 +20,14 @@ All copy, FAQ, meta tags, form fields and JSON-LD live in `docs/lace-sadrzaj-seo
   thin, tell me — do not fill it.
 
 ---
+## Next.js version notice
 
+This project uses a Next.js version whose APIs, conventions and file structure
+may differ from your training data. Before writing any Next.js-specific code —
+routing, metadata, fonts, image handling, server components — read the relevant
+guide in `node_modules/next/dist/docs/`. Heed deprecation notices.
+
+---
 ## Stack
 
 | | |
