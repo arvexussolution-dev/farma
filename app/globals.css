@@ -51,38 +51,50 @@
 
 /* Farma Laće design tokens — single source of truth.
    Declared after the shadcn @theme block so these win for any shared key.
-   Never hardcode a hex value in a component; use these tokens. */
+   Never hardcode a hex value in a component; use these tokens.
+
+   Only --color-border is a shared key with the shadcn block above, and both
+   sides resolve to the same value. Two names are deliberately left to shadcn:
+   --color-muted (a light surface) and --color-accent (the subtle hover
+   background in dropdown / select / command — never orange). The farm
+   equivalents are --color-muted-text and --color-brand. */
 @theme {
   --color-forest: #004518; /* brand green — hero, dark sections */
   --color-forest-deep: #002f10; /* deeper green for layering */
   --color-cream: #faf7f0; /* body background */
   --color-surface: #f2ede3; /* cards, alternating bands */
-  --color-border: #e3dacb;
+  --color-border: #e3dacb; /* decorative rules, card edges — not 3:1 */
+  --color-border-strong: #8f8577; /* input + interactive edges — ≥3:1 on cream */
   --color-text: #14180f;
-  --color-muted: #5a5a4e;
-  --color-accent: #f78b0d; /* brand orange — fills, buttons, graphics */
-  --color-accent-text: #a35a06; /* orange TEXT on cream — WCAG AA safe */
+  --color-muted-text: #5a5a4e; /* muted TEXT on cream — not a background */
+  --color-brand: #f78b0d; /* brand orange — fills, buttons, graphics */
+  --color-brand-text: #a35a06; /* orange TEXT on cream — WCAG AA safe */
 }
 
+/* shadcn semantic variables, remapped onto the farm palette.
+   Nothing here holds a raw hex — every value points at a farm token. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --background: var(--color-cream);
+  --foreground: var(--color-text);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-text);
+  /* Brand orange is bright: its foreground is dark ink, never white. */
+  --primary: var(--color-brand);
+  --primary-foreground: var(--color-text);
+  --secondary: var(--color-surface);
+  --secondary-foreground: var(--color-text);
+  --muted: var(--color-surface);
+  --muted-foreground: var(--color-muted-text);
+  /* shadcn's own accent — subtle hover surface, never the brand orange. */
+  --accent: var(--color-surface);
+  --accent-foreground: var(--color-text);
+  --destructive: oklch(0.577 0.245 27.325); /* shadcn red — form validation errors */
+  --border: var(--color-border);
+  /* Interactive edges and the focus ring must clear 3:1 (WCAG 1.4.11). */
+  --input: var(--color-border-strong);
+  --ring: var(--color-brand-text);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -99,25 +111,27 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* Dark variant on the forest greens. Currently unused — no `.dark` class is
+   applied anywhere — but kept in sync so the two variants cannot drift. */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --background: var(--color-forest-deep);
+  --foreground: var(--color-cream);
+  --card: var(--color-forest);
+  --card-foreground: var(--color-cream);
+  --popover: var(--color-forest);
+  --popover-foreground: var(--color-cream);
+  --primary: var(--color-brand);
+  --primary-foreground: var(--color-text);
+  --secondary: var(--color-forest);
+  --secondary-foreground: var(--color-cream);
+  --muted: var(--color-forest);
+  --muted-foreground: color-mix(in oklab, var(--color-cream) 72%, var(--color-forest));
+  --accent: var(--color-forest);
+  --accent-foreground: var(--color-cream);
+  --destructive: oklch(0.704 0.191 22.216); /* shadcn red — form validation errors */
+  --border: color-mix(in oklab, var(--color-cream) 16%, transparent);
+  --input: color-mix(in oklab, var(--color-cream) 45%, transparent);
+  --ring: var(--color-brand);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

@@ -50,22 +50,44 @@ Defined once in `app/globals.css` under `@theme`. **Never hardcode a hex value i
 component.** If you need a colour that isn't here, stop and ask.
 
 ```css
---color-forest:      #004518;  /* brand green — hero, dark sections */
---color-forest-deep: #002F10;  /* deeper green for layering */
---color-cream:       #FAF7F0;  /* body background */
---color-surface:     #F2EDE3;  /* cards, alternating bands */
---color-border:      #E3DACB;
---color-text:        #14180F;
---color-muted:       #5A5A4E;
---color-accent:      #F78B0D;  /* brand orange — fills, buttons, graphics */
---color-accent-text: #A35A06;  /* orange TEXT on cream — WCAG AA safe */
-/* swap option: --color-accent: #2E5233 (deep field green) */
+--color-forest:        #004518;  /* brand green — hero, dark sections */
+--color-forest-deep:   #002F10;  /* deeper green for layering */
+--color-cream:         #FAF7F0;  /* body background */
+--color-surface:       #F2EDE3;  /* cards, alternating bands */
+--color-border:        #E3DACB;  /* decorative rules, card edges */
+--color-border-strong: #8F8577;  /* input + interactive edges — 3.4:1 on cream */
+--color-text:          #14180F;
+--color-muted-text:    #5A5A4E;  /* muted TEXT on cream — not a background */
+--color-brand:         #F78B0D;  /* brand orange — fills, buttons, graphics */
+--color-brand-text:    #A35A06;  /* orange TEXT on cream — WCAG AA safe */
+/* swap option: --color-brand: #2E5233 (deep field green) */
 ```
 
-**Accent discipline:** brand orange `#F78B0D` is bright and fails WCAG AA as text
+**Brand discipline:** brand orange `#F78B0D` is bright and fails WCAG AA as text
 on cream. Use it for fills, button backgrounds, icons and graphics — never as body
-or link text. For orange text on a light background use `--color-accent-text`.
+or link text. For orange text on a light background use `--color-brand-text`.
 CTA buttons: orange background with `--color-text` on top, not white.
+
+**Borders:** `--color-border` is decorative only — it measures 1.3:1 on cream and
+must never be the sole visual boundary of a control. Anything interactive (inputs,
+selects, outline buttons) uses `--color-border-strong`, which clears the 3:1
+required by WCAG 1.4.11.
+
+### Token names that belong to shadcn — do not reuse
+
+shadcn's semantic variables are remapped onto this palette in `app/globals.css`.
+Three Tailwind colour keys are deliberately left to shadcn, which is why the farm
+tokens carry different names:
+
+| shadcn key | means | farm token |
+|---|---|---|
+| `--color-muted` | light surface | `--color-muted-text` |
+| `--color-accent` | subtle hover surface in dropdown / select / command | `--color-brand` |
+| `--color-primary` | maps to `--color-brand` | — |
+
+Never redefine `--color-muted` or `--color-accent` in the farm `@theme` block —
+it silently repaints every shadcn hover state. CTA buttons reference
+`--color-brand` (or `bg-primary`), never `bg-accent`.
 
 ### Typography
 
