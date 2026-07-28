@@ -1,0 +1,15 @@
+// Contact details from docs/lace-sadrzaj-seo.md §9. Kept in one place so the
+// phone number cannot drift between the hero, FAQ, contact block, footer and
+// the mobile sticky bar.
+
+export const PHONE_TEL = "+381604631539";
+export const PHONE_DISPLAY = "060 463 1539";
+export const EMAIL = "zivinarskafarmalace@gmail.com";
+
+export const BUSINESS_NAME = "Živinarska farma Laće";
+export const ADDRESS_STREET = "Vuka Karadžića bb, 18212 Tešica";
+export const ADDRESS_REGION = "Opština Aleksinac, Nišavski okrug, Srbija";
+
+// Shared layout rhythm — one place so section spacing cannot drift.
+export const CONTAINER = "mx-auto w-full max-w-6xl px-5 md:px-8";
+export const SECTION_PADDING = "py-20 md:py-28";

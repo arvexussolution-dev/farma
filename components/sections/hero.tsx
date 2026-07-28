@@ -1,0 +1,81 @@
+import Image from "next/image";
+import { Phone } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { CONTAINER, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+
+// Copy: docs/lace-sadrzaj-seo.md §1.
+// The scroll-scrubbed canvas frame sequence replaces this still later; the
+// static poster is also the reduced-motion fallback, so it stays.
+
+const COUNTERS = [
+  { value: "50.000+", label: "grla u proizvodnom sistemu" },
+  { value: "20+", label: "godina porodičnog iskustva" },
+  { value: "Novi Sad → Vranje", label: "područje isporuke" },
+];
+
+export function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden bg-forest-deep">
+      <Image
+        src="/img/hala-solarni-paneli.webp"
+        alt="Solarni paneli na objektu farme u Tešici"
+        width={2400}
+        height={1800}
+        sizes="100vw"
+        preload
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-forest-deep/75"
+      />
+
+      <div className={`${CONTAINER} pt-32 pb-14 md:pt-40 md:pb-20`}>
+        <h1 className="max-w-4xl font-display text-4xl leading-[1.08] font-semibold text-balance text-cream sm:text-5xl md:text-6xl lg:text-7xl">
+          Sveža jaja iz pažljivo vođene proizvodnje
+        </h1>
+
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-cream/85 md:text-lg">
+          Porodična živinarska farma iz Tešice kod Aleksinca. Od prijema
+          jednodnevnih pilića do isporuke na vašu adresu — svaki korak vodimo
+          sami.
+        </p>
+
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Button
+            asChild
+            className="h-12 w-full px-6 text-base sm:w-auto"
+          >
+            <a href="#kontakt">Zatražite ponudu za redovnu isporuku</a>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            className="h-12 w-full border-cream/60 bg-transparent px-6 text-base text-cream hover:bg-cream/10 hover:text-cream sm:w-auto"
+          >
+            <a href={`tel:${PHONE_TEL}`}>
+              <Phone aria-hidden="true" />
+              Pozovite: {PHONE_DISPLAY}
+            </a>
+          </Button>
+        </div>
+
+        <dl className="mt-14 grid grid-cols-1 gap-x-8 gap-y-6 border-t border-cream/20 pt-8 sm:grid-cols-3">
+          {COUNTERS.map((counter) => (
+            <div key={counter.label}>
+              <dt className="font-display text-2xl leading-tight font-semibold text-brand md:text-3xl">
+                {counter.value}
+              </dt>
+              <dd className="mt-1 text-sm text-cream/75">{counter.label}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p className="mt-10 text-sm text-cream/60 italic">
+          Pomerite nadole — od pilića do vašeg magacina
+        </p>
+      </div>
+    </section>
+  );
+}

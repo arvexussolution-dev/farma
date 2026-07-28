@@ -361,6 +361,12 @@ Pakovanja svežih jaja spremna za otpremu
 Hangar za skladištenje hrane za živinu
 Kamion za isporuku jaja Živinarske farme Laće
 Solarni paneli na objektu farme u Tešici
+Kompleks živinarske farme Laće u Tešici — proizvodni objekti, silosi i mehanizacija
+Traka za pakovanje jaja u pakernoj hali farme u Tešici
+Pakerna hala živinarske farme Laće u Tešici, unutrašnji pogled
+Prostor za otpremu ispred hladnjače, sa paletama jaja i ambalažom
+Teleskopski utovarivač ispred hangara sa hranom na farmi u Tešici
+Silosi za hranu pored proizvodnog objekta farme u Tešici
 ```
 
 ---
