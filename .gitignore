@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# placeholder hero frames — regenerate with
+# node scripts/gen-placeholder-frames.mjs
+/public/frames/hero/
