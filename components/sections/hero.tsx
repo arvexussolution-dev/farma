@@ -1,12 +1,18 @@
 import Image from "next/image";
 import { Phone } from "lucide-react";
 
+import { HeroFrames } from "@/components/sections/hero-frames";
 import { Button } from "@/components/ui/button";
 import { CONTAINER, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
 // Copy: docs/lace-sadrzaj-seo.md §1.
-// The scroll-scrubbed canvas frame sequence replaces this still later; the
-// static poster is also the reduced-motion fallback, so it stays.
+//
+// Layers, back to front: the poster still (-z-30), the scrubbed frame canvas
+// (-z-20, drawn by HeroFrames), the darkening overlay (-z-10), then the copy.
+// The poster is not decoration — it is the fallback the canvas fades in over,
+// and the only thing shown below 768px, under reduced motion, or if the frame
+// sequence fails to preload. The overlay sits above the canvas so the headline
+// and the CTAs hold the same contrast through every frame of the scrub.
 
 const COUNTERS = [
   { value: "50.000+", label: "grla u proizvodnom sistemu" },
@@ -16,7 +22,11 @@ const COUNTERS = [
 
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden bg-forest-deep">
+    // 92svh below 768px leaves a sliver of the next section showing as a scroll
+    // hint. From 768px up the hero is pinned and scrubbed, and that same sliver
+    // would both sit there for three screens of scrolling and shift by its own
+    // height when the pin spacer is inserted — 0.08 of CLS. Full height there.
+    <section className="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden bg-forest-deep md:min-h-svh">
       <Image
         src="/img/hala-solarni-paneli.webp"
         alt="Solarni paneli na objektu farme u Tešici"
@@ -24,8 +34,9 @@ export function Hero() {
         height={1800}
         sizes="100vw"
         preload
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
+        className="absolute inset-0 -z-30 h-full w-full object-cover"
       />
+      <HeroFrames />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-forest-deep/75"
