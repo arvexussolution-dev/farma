@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 
+import { SmoothScroll } from "@/components/smooth-scroll";
+
 // Display — headings, hero lockup, numbers.
 // latin-ext is mandatory: without it Serbian č ć š ž đ fall back to a system font.
 const fraunces = Fraunces({
@@ -33,7 +35,10 @@ export default function RootLayout({
       lang="sr-RS"
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-body">{children}</body>
+      <body className="min-h-full flex flex-col font-body">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }
