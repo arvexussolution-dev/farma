@@ -10,6 +10,12 @@ export const BUSINESS_NAME = "Živinarska farma Laće";
 export const ADDRESS_STREET = "Vuka Karadžića bb, 18212 Tešica";
 export const ADDRESS_REGION = "Opština Aleksinac, Nišavski okrug, Srbija";
 
+export const OPENING_HOURS = "08–16h, svakog dana";
+// schema.org form of OPENING_HOURS, for the LocalBusiness JSON-LD (§10).
+export const OPENING_HOURS_SCHEMA = "Mo-Su 08:00-16:00";
+export const PIB = "112780044";
+export const MATICNI_BROJ = "66349934";
+
 // Shared layout rhythm — one place so section spacing cannot drift.
 export const CONTAINER = "mx-auto w-full max-w-6xl px-5 md:px-8";
 export const SECTION_PADDING = "py-20 md:py-28";

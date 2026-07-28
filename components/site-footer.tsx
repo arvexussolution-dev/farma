@@ -6,12 +6,14 @@ import {
   BUSINESS_NAME,
   CONTAINER,
   EMAIL,
+  MATICNI_BROJ,
+  OPENING_HOURS,
   PHONE_DISPLAY,
   PHONE_TEL,
+  PIB,
 } from "@/lib/site";
 
-// TODO: [POTVRDITI] — opening hours and the PIB / matični broj are unconfirmed
-// (§9, §14). They go here only once the client confirms they want them public.
+// Opening hours and the company registration numbers are confirmed (§9).
 
 export function SiteFooter() {
   return (
@@ -49,12 +51,21 @@ export function SiteFooter() {
             >
               {EMAIL}
             </a>
+            <span>
+              <span className="block font-medium text-cream">Radno vreme</span>
+              {OPENING_HOURS}
+            </span>
           </address>
         </div>
 
-        <p className="mt-12 border-t border-cream/15 pt-6 text-sm text-cream/60">
-          © {new Date().getFullYear()} {BUSINESS_NAME}
-        </p>
+        <div className="mt-12 flex flex-col gap-3 border-t border-cream/15 pt-6 text-sm text-cream/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {BUSINESS_NAME}
+          </p>
+          <p>
+            PIB {PIB} · Matični broj {MATICNI_BROJ}
+          </p>
+        </div>
       </div>
     </footer>
   );

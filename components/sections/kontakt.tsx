@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { KontaktForma } from "@/components/sections/kontakt-forma";
 import {
@@ -7,6 +7,7 @@ import {
   BUSINESS_NAME,
   CONTAINER,
   EMAIL,
+  OPENING_HOURS,
   PHONE_DISPLAY,
   PHONE_TEL,
   SECTION_PADDING,
@@ -72,6 +73,19 @@ export function Kontakt() {
                 >
                   {EMAIL}
                 </a>
+              </div>
+
+              <div className="flex gap-3">
+                <Clock
+                  aria-hidden="true"
+                  className="mt-1 size-5 shrink-0 text-brand-text"
+                />
+                <span className="text-muted-text">
+                  <span className="block font-medium text-text">
+                    Radno vreme
+                  </span>
+                  {OPENING_HOURS}
+                </span>
               </div>
             </address>
 

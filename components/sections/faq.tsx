@@ -6,15 +6,11 @@ import {
 } from "@/components/ui/accordion";
 import { CONTAINER, PHONE_DISPLAY, PHONE_TEL, SECTION_PADDING } from "@/lib/site";
 
-// Copy: docs/lace-sadrzaj-seo.md §8.
+// Copy: docs/lace-sadrzaj-seo.md §8 — all eight questions are confirmed and
+// published. The ninth ("Koji je minimalni iznos porudžbine?") was dropped from
+// the source: there is no defined minimum, so there is nothing to state.
 //
-// Three of the nine questions are held back because their answers are marked
-// [POTVRDITI] and must not be published unconfirmed:
-//   TODO: [POTVRDITI] — "Da li radite sa prodavnicama, pekarama i ugostiteljima?"
-//   TODO: [POTVRDITI] — "Koji je minimalni iznos porudžbine?"
-//   TODO: [POTVRDITI] — "Koliko brzo dobijam odgovor na upit?"
-// FAQPage JSON-LD, when it is added, must be generated from the six published
-// questions only.
+// FAQPage JSON-LD, when it is added, is generated from all eight.
 //
 // Radix renders each AccordionTrigger inside an <h3>, so the h2 -> h3 order
 // holds without extra markup.
@@ -108,6 +104,27 @@ export function Faq() {
                 U Tešici kod Aleksinca, Vuka Karadžića bb, 18212 Tešica,
                 Nišavski okrug.
               </p>
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="poslovni-kupci">
+            <AccordionTrigger className="py-5 font-display text-base md:text-lg">
+              Da li radite sa prodavnicama, pekarama i ugostiteljima?
+            </AccordionTrigger>
+            <AccordionContent className="pb-5 text-base leading-relaxed text-muted-text">
+              <p>
+                Da, sarađujemo sa prodavnicama, pekarama i ugostiteljima. Za
+                uslove veleprodaje javite se na <PhoneLink />.
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="rok-odgovora">
+            <AccordionTrigger className="py-5 font-display text-base md:text-lg">
+              Koliko brzo dobijam odgovor na upit?
+            </AccordionTrigger>
+            <AccordionContent className="pb-5 text-base leading-relaxed text-muted-text">
+              <p>Na upite odgovaramo u roku od 24 sata.</p>
             </AccordionContent>
           </AccordionItem>
         </Accordion>

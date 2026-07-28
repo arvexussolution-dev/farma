@@ -209,14 +209,11 @@ Pakovanja i raspoložive količine definišu se prema aktuelnoj ponudi i potreba
 U Tešici kod Aleksinca, Vuka Karadžića bb, 18212 Tešica, Nišavski okrug.
 
 **Da li radite sa prodavnicama, pekarama i ugostiteljima?**
-`[POTVRDITI]` Sarađujemo sa poslovnim kupcima različitih profila. Za uslove veleprodaje
-javite se na 060 463 1539.
-
-**Koji je minimalni iznos porudžbine?**
-`[POTVRDITI]` — dodati samo ako klijent želi da ga navede javno.
+Da, sarađujemo sa prodavnicama, pekarama i ugostiteljima. Za uslove veleprodaje javite se
+na 060 463 1539.
 
 **Koliko brzo dobijam odgovor na upit?**
-`[POTVRDITI]` npr. „Na upite odgovaramo u toku istog radnog dana."
+Na upite odgovaramo u roku od 24 sata.
 
 ---
 
@@ -235,9 +232,11 @@ Opština Aleksinac, Nišavski okrug, Srbija
 
 Telefon:  060 463 1539     (tel:+381604631539)
 E-mail:   zivinarskafarmalace@gmail.com
-```
 
-`[POTVRDITI]` — radno vreme i PIB/matični broj, ako žele da stoje u footeru.
+Radno vreme:    08–16h, svakog dana
+PIB:            112780044
+Matični broj:   66349934
+```
 
 ### Kontakt forma
 
@@ -304,7 +303,7 @@ U `<head>`, tri odvojena bloka.
     { "@type": "City", "name": "Vranje" }
   ],
   "priceRange": "[POTVRDITI ili izostaviti]",
-  "openingHours": "[POTVRDITI]"
+  "openingHours": "Mo-Su 08:00-16:00"
 }
 ```
 
@@ -390,11 +389,12 @@ Silosi za hranu pored proizvodnog objekta farme u Tešici
 ## 14. Šta klijent mora da potvrdi pre objave
 
 1. Google ocena i tačan broj recenzija
-2. Radno vreme
-3. Da li se navodi minimalna količina porudžbine
+2. ~~Radno vreme~~ — potvrđeno: 08–16h, svakog dana
+3. ~~Da li se navodi minimalna količina porudžbine~~ — potvrđeno: nije definisana,
+   pitanje izbačeno iz FAQ-a
 4. Tipovi pakovanja koje žele javno da navedu
-5. Rok za odgovor na upit
-6. PIB / matični broj za footer
+5. ~~Rok za odgovor na upit~~ — potvrđeno: 24 sata
+6. ~~PIB / matični broj za footer~~ — potvrđeno: PIB 112780044, matični broj 66349934
 7. GPS koordinate farme
 8. Saglasnost tri kupca čije recenzije se prenose sa Google-a na sajt
 9. Da li postoje sertifikati koje smeju da navedu — **ništa o klasama jaja,
