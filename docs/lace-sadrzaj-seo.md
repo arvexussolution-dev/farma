@@ -174,10 +174,16 @@ Novi Sad · Beograd · Kragujevac · Kruševac · Aleksinac · **Tešica (farma)
 > „Sva čast za ljubaznost, kvalitet i uslugu, vaš trud i rad su na visokom nivou."
 > — **Aleksandra Dinić**
 
-`Ocena na Google-u: 5,0 / 5`
-`[POTVRDITI]` — ocenu i broj recenzija ažurirati neposredno pre objave.
-Ne upisivati broj recenzija u schema markup dok se ne proveri, netačan `aggregateRating`
-je razlog za Google manuelnu kaznu.
+`Ocena na Google-u: 5,0 / 5` · `28 recenzija`
+
+Potvrđeno. Dva pravila i dalje važe:
+
+1. **Vidljivi broj i `aggregateRating` u schemi moraju biti identični.** Kad se broj
+   recenzija promeni, menja se na oba mesta istovremeno. Neslaganje strukturiranih
+   podataka i vidljivog sadržaja je razlog za manuelnu kaznu.
+2. `aggregateRating` na `LocalBusiness` za sopstvene recenzije Google smatra
+   self-serving i **neće** prikazati zvezdice u rezultatima. Markup stoji radi
+   tačnosti entiteta; zvezdice u SERP-u dolaze iz Google Business Profila.
 
 ---
 
@@ -303,7 +309,13 @@ U `<head>`, tri odvojena bloka.
     { "@type": "City", "name": "Vranje" }
   ],
   "priceRange": "[POTVRDITI ili izostaviti]",
-  "openingHours": "Mo-Su 08:00-16:00"
+  "openingHours": "Mo-Su 08:00-16:00",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": "28",
+    "bestRating": "5"
+  }
 }
 ```
 
@@ -328,7 +340,8 @@ U `<head>`, tri odvojena bloka.
 `FAQPage` schema — generisati automatski iz sekcije 8, samo iz pitanja koja nisu
 označena sa `[POTVRDITI]`.
 
-**Ne dodavati `aggregateRating`** dok se broj Google recenzija ne proveri.
+`aggregateRating` je provereno i upisano (5,0 od 28 recenzija). **Broj mora ostati
+identičan onome što piše u sekciji 7 na stranici** — vidi pravila u §7.
 
 ---
 
@@ -388,7 +401,7 @@ Silosi za hranu pored proizvodnog objekta farme u Tešici
 
 ## 14. Šta klijent mora da potvrdi pre objave
 
-1. Google ocena i tačan broj recenzija
+1. ~~Google ocena i tačan broj recenzija~~ — potvrđeno: 5,0 / 5, 28 recenzija
 2. ~~Radno vreme~~ — potvrđeno: 08–16h, svakog dana
 3. ~~Da li se navodi minimalna količina porudžbine~~ — potvrđeno: nije definisana,
    pitanje izbačeno iz FAQ-a

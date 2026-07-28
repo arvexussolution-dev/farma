@@ -1,10 +1,17 @@
-import { CONTAINER, SECTION_PADDING } from "@/lib/site";
+import { Star } from "lucide-react";
+
+import {
+  CONTAINER,
+  GOOGLE_RATING,
+  GOOGLE_RATING_BEST,
+  GOOGLE_REVIEW_COUNT,
+  SECTION_PADDING,
+} from "@/lib/site";
 
 // Copy: docs/lace-sadrzaj-seo.md §7.
-// TODO: [POTVRDITI] — "Ocena na Google-u: 5,0 / 5" is unconfirmed and is
-// deliberately not rendered. The rating and the review count must be checked
-// immediately before launch; an inaccurate aggregateRating in schema markup is
-// grounds for a Google manual action, so neither goes in until confirmed.
+// The rating shown here is the same figure the LocalBusiness aggregateRating
+// carries (§10). If one changes, both change — structured data that disagrees
+// with the visible page is a manual-action risk.
 
 const REVIEWS = [
   {
@@ -29,6 +36,20 @@ export function Recenzije() {
         <h2 className="font-display text-3xl leading-tight font-semibold text-balance text-text md:text-5xl">
           Šta kažu naši kupci
         </h2>
+
+        <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted-text">
+          <span aria-hidden="true" className="flex gap-0.5">
+            {Array.from({ length: Number(GOOGLE_RATING_BEST) }, (_, i) => (
+              <Star key={i} className="size-5 fill-brand text-brand" />
+            ))}
+          </span>
+          <span>
+            <strong className="font-semibold text-text">
+              Ocena na Google-u: {GOOGLE_RATING} / {GOOGLE_RATING_BEST}
+            </strong>{" "}
+            · {GOOGLE_REVIEW_COUNT} recenzija
+          </span>
+        </p>
 
         {/* Horizontal scroll comes later; a plain grid is the reduced-motion
             and no-JS baseline. */}

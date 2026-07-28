@@ -16,6 +16,14 @@ export const OPENING_HOURS_SCHEMA = "Mo-Su 08:00-16:00";
 export const PIB = "112780044";
 export const MATICNI_BROJ = "66349934";
 
+// Google rating (§7). The visible figures and the aggregateRating in the
+// LocalBusiness JSON-LD (§10) must always agree — structured data that
+// contradicts the page is a manual-action risk. Change them here, once.
+export const GOOGLE_RATING = "5,0"; // as displayed, Serbian decimal comma
+export const GOOGLE_RATING_SCHEMA = "5"; // as sent to schema.org
+export const GOOGLE_RATING_BEST = "5";
+export const GOOGLE_REVIEW_COUNT = 28;
+
 // Shared layout rhythm — one place so section spacing cannot drift.
 export const CONTAINER = "mx-auto w-full max-w-6xl px-5 md:px-8";
 export const SECTION_PADDING = "py-20 md:py-28";
