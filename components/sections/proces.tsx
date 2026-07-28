@@ -1,12 +1,14 @@
 import Image from "next/image";
 
+import { ProcesSteps, type ProcesStep } from "@/components/sections/proces-steps";
 import { CONTAINER, SECTION_PADDING } from "@/lib/site";
 
 // Copy: docs/lace-sadrzaj-seo.md §2. Alt text: §12.
-// Later this section becomes pinned, one step per scroll beat. The static
-// stacked layout below is what reduced-motion users keep seeing.
+// This file owns the copy; ProcesSteps decides how it is laid out — pinned and
+// swapping one step per screen from 768px up, a plain stacked list below that
+// and under reduced motion.
 
-const STEPS = [
+const STEPS: ProcesStep[] = [
   {
     number: "01",
     title: "Prijem i uzgoj",
@@ -66,38 +68,11 @@ export function Proces() {
           jednodnevnih pilića, nastavlja se kroz svakodnevnu negu i ishranu, a
           završava se tek kada jaja bezbedno stignu do kupca.
         </p>
+      </div>
 
-        <ol className="mt-16 flex flex-col gap-16 md:gap-24">
-          {STEPS.map((step, index) => (
-            <li
-              key={step.number}
-              className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-14"
-            >
-              <div className={index % 2 === 1 ? "md:order-2" : undefined}>
-                <Image
-                  src={step.src}
-                  alt={step.alt}
-                  width={step.width}
-                  height={step.height}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="h-auto w-full rounded-xl object-cover"
-                />
-              </div>
-              <div className={index % 2 === 1 ? "md:order-1" : undefined}>
-                <p className="font-display text-5xl leading-none font-semibold text-brand-text md:text-6xl">
-                  {step.number}
-                </p>
-                <h3 className="mt-4 font-display text-2xl leading-snug font-semibold text-text md:text-3xl">
-                  {step.title}
-                </h3>
-                <p className="mt-4 text-base leading-relaxed text-muted-text">
-                  {step.text}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+      <ProcesSteps steps={STEPS} />
 
+      <div className={CONTAINER}>
         <Image
           src="/img/pakerna-traka.webp"
           alt="Traka za pakovanje jaja u pakernoj hali farme u Tešici"

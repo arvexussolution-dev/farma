@@ -35,6 +35,10 @@ const PRELOAD_CONCURRENCY = 8;
 // Retina backing store, capped: past 2× the fill rate costs more than it shows.
 const MAX_DPR = 2;
 
+// Pinned sections refresh top-down. The hero is first on the page, so it holds
+// the highest value; every pinned section below it takes a lower one.
+const PIN_REFRESH_PRIORITY = 1;
+
 const frameSrc = (index: number) =>
   `/frames/hero/hero-${String(index + FIRST_FRAME).padStart(4, "0")}.webp`;
 
@@ -178,6 +182,12 @@ export function HeroFrames() {
           pin: true,
           scrub: true,
           invalidateOnRefresh: true,
+          // Highest on the page, so it must re-measure first. On refresh
+          // ScrollTrigger reverts every pin, measures each trigger in turn and
+          // re-applies as it goes — anything measured before this one sees a
+          // document without the hero's three viewport heights and lands that
+          // much too high. Pinned sections below take descending values.
+          refreshPriority: PIN_REFRESH_PRIORITY,
         },
         onUpdate: () => {
           if (state.frame === drawnIndexRef.current) return;
@@ -186,7 +196,22 @@ export function HeroFrames() {
       });
     }, section);
 
-    return () => context.revert();
+    // This pin only exists once the frames have loaded, and it adds three
+    // viewport heights above everything below the hero. Any ScrollTrigger
+    // created before now — the pinned process steps, for one — measured the
+    // shorter document and would fire that much too early. Nothing in GSAP's
+    // auto-refresh events covers "a pin was just added", so say so explicitly.
+    //
+    // One frame later, not now: a refresh requested while GSAP is still
+    // setting up this trigger lands inside its own refresh cycle and is
+    // dropped. By the next frame the pin spacer is in the DOM and the
+    // measurement is real.
+    const refresh = requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    return () => {
+      cancelAnimationFrame(refresh);
+      context.revert();
+    };
   }, [status, drawFrame]);
 
   if (!scrubAllowed || status === "off") return null;
