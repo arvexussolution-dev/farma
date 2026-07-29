@@ -1,6 +1,10 @@
 import Image from "next/image";
 import { Phone } from "lucide-react";
 
+import {
+  HeroCounters,
+  type HeroCounter,
+} from "@/components/sections/hero-counters";
 import { HeroFrames } from "@/components/sections/hero-frames";
 import { Button } from "@/components/ui/button";
 import { CONTAINER, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
@@ -14,9 +18,22 @@ import { CONTAINER, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 // sequence fails to preload. The overlay sits above the canvas so the headline
 // and the CTAs hold the same contrast through every frame of the scrub.
 
-const COUNTERS = [
-  { value: "50.000+", label: "grla u proizvodnom sistemu" },
-  { value: "20+", label: "godina porodičnog iskustva" },
+// §1 calls this "traka sa brojevima (counters na scroll)". value is the copy
+// verbatim and what a static page shows; countTo drives the count where the
+// value is a number. "Novi Sad → Vranje" is not, so it only arrives.
+const COUNTERS: HeroCounter[] = [
+  {
+    value: "50.000+",
+    label: "grla u proizvodnom sistemu",
+    countTo: 50000,
+    suffix: "+",
+  },
+  {
+    value: "20+",
+    label: "godina porodičnog iskustva",
+    countTo: 20,
+    suffix: "+",
+  },
   { value: "Novi Sad → Vranje", label: "područje isporuke" },
 ];
 
@@ -72,16 +89,7 @@ export function Hero() {
           </Button>
         </div>
 
-        <dl className="mt-14 grid grid-cols-1 gap-x-8 gap-y-6 border-t border-cream/20 pt-8 sm:grid-cols-3">
-          {COUNTERS.map((counter) => (
-            <div key={counter.label}>
-              <dt className="font-display text-2xl leading-tight font-semibold text-brand md:text-3xl">
-                {counter.value}
-              </dt>
-              <dd className="mt-1 text-sm text-cream/75">{counter.label}</dd>
-            </div>
-          ))}
-        </dl>
+        <HeroCounters counters={COUNTERS} />
 
         <p className="mt-10 text-sm text-cream/60 italic">
           Pomerite nadole — od pilića do vašeg magacina

@@ -105,12 +105,12 @@ stop and tell me — do not substitute a fallback silently.
 
 Single page, sections in this order:
 
-1. Hero — scroll-scrubbed canvas frame sequence
+1. Hero — scroll-scrubbed canvas frame sequence, number strip counts up
 2. Proces (5 steps) — pinned, one step per scroll beat
 3. Kvalitet — three cards, staggered reveal
 4. Hladnjača / pakovanje — plain stills, plus the sortiranje and hladnjača scrubs
 5. Isporuka — SVG map of Serbia, **static** (no effect; the kombi scrub lands here)
-6. Tradicija — plain stills, counters
+6. Tradicija — plain stills, no effect
 7. Recenzije — **static.** No horizontal scroll
 8. FAQ — accordion
 9. Kontakt — form, Google map embed, click-to-call
@@ -143,7 +143,11 @@ spend from the effect budget:
 |---|---|---|
 | pinned steps | 2. Proces | built |
 | staggered card reveal | 3. Kvalitet | built |
-| counters | 6. Tradicija | to build |
+| counters | 1. Hero — the number strip | built |
+
+The counters sit in the hero because that is where the copy puts them: §1 defines
+the three values and calls them "traka sa brojevima (counters na scroll)". §6
+Tradicija carries no figures at all, and none may be invented for it.
 
 Three candidates were considered and **dropped** — do not build them, and do not
 propose them again:
