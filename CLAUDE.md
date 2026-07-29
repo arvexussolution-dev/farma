@@ -109,9 +109,9 @@ Single page, sections in this order:
 2. Proces (5 steps) — pinned, one step per scroll beat
 3. Kvalitet — three cards, staggered reveal
 4. Hladnjača / pakovanje — parallax stills + short clip
-5. Isporuka — animated SVG map of Serbia, cities light up on scroll
+5. Isporuka — SVG map of Serbia, **static** (no effect; a video scrub may still land here)
 6. Tradicija — parallax stills, counters
-7. Recenzije — horizontal scroll
+7. Recenzije — **static.** No horizontal scroll
 8. FAQ — accordion
 9. Kontakt — form, Google map embed, click-to-call
 
@@ -122,11 +122,46 @@ Roughly half the leads for this kind of business arrive by phone, not by form.
 
 ## Animation rules
 
-**One element, one tool.** GSAP and Motion both write to `style` — if both touch the
-same element you get flicker that is very hard to debug.
+### The budget: three effects, video scrubs counted separately
 
-- **GSAP + ScrollTrigger** — anything tied to scroll position: the hero scrub, pinned
-  sections, the SVG map, counters, the progress indicator.
+Two categories, counted apart:
+
+**Video scrubs — not part of the three.** Footage shot for this site, extracted to
+frames and driven by scroll position. Each lives in its own section and does not
+spend from the effect budget:
+
+| | section |
+|---|---|
+| hero frame sequence | 1. Hero |
+| sortiranje | 4. Hladnjača / pakovanje |
+| hladnjača | 4. Hladnjača / pakovanje |
+| kombi | not assigned yet — ask before placing it |
+
+**Effects — three, and all three are now spoken for:**
+
+| | section | status |
+|---|---|---|
+| pinned steps | 2. Proces | built |
+| staggered card reveal | 3. Kvalitet | built |
+| counters | 6. Tradicija | to build |
+
+Two candidates were considered and **dropped** — do not build them, and do not
+propose them again:
+
+- animated SVG map of Serbia with cities lighting up (5. Isporuka)
+- horizontal scroll for the reviews (7. Recenzije)
+
+Both sections stay static. If a new effect is ever wanted, one of the three above
+has to give up its slot first — that is a decision for me, not a judgement call to
+make mid-task.
+
+### One element, one tool
+
+GSAP and Motion both write to `style` — if both touch the same element you get
+flicker that is very hard to debug.
+
+- **GSAP + ScrollTrigger** — anything tied to scroll position: the video scrubs,
+  pinned sections, reveals, counters, the progress indicator.
 - **Motion** — anything tied to component state: hover, mount/unmount, accordion,
   form transitions.
 - **Lenis** — smooth scroll, wired to ScrollTrigger via `lenis.on('scroll', ScrollTrigger.update)`.
