@@ -8,6 +8,11 @@ import { CONTAINER, SECTION_PADDING } from "@/lib/site";
 // swapping one step per screen from 768px up, a plain stacked list below that
 // and under reduced motion.
 
+const HEADING = "Kako nastaje jaje sa naše farme";
+
+const INTRO =
+  "Za nas proizvodnja jaja ne počinje pakovanjem. Počinje prijemom jednodnevnih pilića, nastavlja se kroz svakodnevnu negu i ishranu, a završava se tek kada jaja bezbedno stignu do kupca.";
+
 const STEPS: ProcesStep[] = [
   {
     number: "01",
@@ -59,18 +64,9 @@ const STEPS: ProcesStep[] = [
 export function Proces() {
   return (
     <section id="proces" className={`bg-cream ${SECTION_PADDING}`}>
-      <div className={CONTAINER}>
-        <h2 className="max-w-3xl font-display text-3xl leading-tight font-semibold text-balance text-text md:text-5xl">
-          Kako nastaje jaje sa naše farme
-        </h2>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-text md:text-lg">
-          Za nas proizvodnja jaja ne počinje pakovanjem. Počinje prijemom
-          jednodnevnih pilića, nastavlja se kroz svakodnevnu negu i ishranu, a
-          završava se tek kada jaja bezbedno stignu do kupca.
-        </p>
-      </div>
-
-      <ProcesSteps steps={STEPS} />
+      {/* The heading and intro are rendered by ProcesSteps: while the stage is
+          pinned they ride along inside it, above the steps. */}
+      <ProcesSteps steps={STEPS} heading={HEADING} intro={INTRO} />
 
       <div className={CONTAINER}>
         <Image

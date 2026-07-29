@@ -13,7 +13,7 @@ import { useMediaQuery } from "@/lib/use-media-query";
 //
 // Three presentations, chosen at runtime:
 //   pinned  — 768px and up with motion allowed: the stage holds for five
-//             screens of scrolling and the steps swap one at a time
+//             screens of scrolling and the steps scrub past one at a time
 //   reveal  — below 768px: an ordinary stacked list, each item fading in
 //   static  — prefers-reduced-motion: the same stacked list, no animation
 //
@@ -38,22 +38,41 @@ const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 // Pinned sections refresh top-down; the hero above this one holds 1.
 const PIN_REFRESH_PRIORITY = 0;
 
-const TRANSITION_SECONDS = 0.5;
+// One timeline unit is one step, and one step is one screen of scrolling. A
+// transition spans this much of a unit, centred on the boundary between two
+// steps — so roughly the middle half of one screen moves and the rest holds.
+const TRANSITION_UNITS = 0.45;
 const TRANSITION_EASE = "power2.out";
 const TRANSITION_SHIFT = 24; // px, transform only
 
-export function ProcesSteps({ steps }: { steps: ProcesStep[] }) {
+// Reveal timing for the stacked list, which is not scroll-driven.
+const REVEAL_SECONDS = 0.5;
+
+type ProcesStepsProps = {
+  steps: ProcesStep[];
+  heading: string;
+  intro: string;
+};
+
+export function ProcesSteps({ steps, heading, intro }: ProcesStepsProps) {
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const prefersReducedMotion = useMediaQuery(REDUCED_MOTION_QUERY);
 
   if (isDesktop && !prefersReducedMotion) {
-    return <PinnedSteps steps={steps} />;
+    return <PinnedSteps steps={steps} heading={heading} intro={intro} />;
   }
 
-  return <StackedSteps steps={steps} animate={!prefersReducedMotion} />;
+  return (
+    <StackedSteps
+      steps={steps}
+      heading={heading}
+      intro={intro}
+      animate={!prefersReducedMotion}
+    />
+  );
 }
 
-function PinnedSteps({ steps }: { steps: ProcesStep[] }) {
+function PinnedSteps({ steps, heading, intro }: ProcesStepsProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const textRefs = useRef<(HTMLLIElement | null)[]>([]);
   const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -77,69 +96,86 @@ function PinnedSteps({ steps }: { steps: ProcesStep[] }) {
       gsap.set(texts.slice(1), { autoAlpha: 0, y: TRANSITION_SHIFT });
       gsap.set(images.slice(1), { autoAlpha: 0 });
 
-      const goTo = (index: number, direction: number) => {
-        const previous = activeRef.current;
-        activeRef.current = index;
-        setActive(index);
-
-        // Text: the old step leaves against the scroll direction, the new one
-        // arrives from the side the scroll came from.
-        gsap.to(texts[previous], {
-          autoAlpha: 0,
-          y: -TRANSITION_SHIFT * direction,
-          duration: TRANSITION_SECONDS,
-          ease: TRANSITION_EASE,
-          overwrite: true,
-        });
-        gsap.fromTo(
-          texts[index],
-          { autoAlpha: 0, y: TRANSITION_SHIFT * direction },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: TRANSITION_SECONDS,
-            ease: TRANSITION_EASE,
-            overwrite: true,
+      // One scrubbed timeline for the whole section: scroll position drives it
+      // directly, the same way the hero drives its frame sequence. Scrolling
+      // back up plays the transitions in reverse for free.
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: stage,
+          start: "top top",
+          // One viewport of scrolling per step.
+          end: () => `+=${window.innerHeight * steps.length}`,
+          pin: true,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          // Second pinned section on the page, so it re-measures after the hero
+          // has re-applied its pin — see PIN_REFRESH_PRIORITY in hero-frames.tsx.
+          // 0 is the default, stated here so the ordering is visible from both
+          // ends; sections added below this one go negative.
+          refreshPriority: PIN_REFRESH_PRIORITY,
+          onUpdate: (self) => {
+            const index = Math.min(
+              steps.length - 1,
+              Math.floor(self.progress * steps.length),
+            );
+            if (index === activeRef.current) return;
+            activeRef.current = index;
+            setActive(index);
           },
-        );
-
-        // Images hold their position and only cross-fade.
-        gsap.to(images[previous], {
-          autoAlpha: 0,
-          duration: TRANSITION_SECONDS,
-          ease: TRANSITION_EASE,
-          overwrite: true,
-        });
-        gsap.to(images[index], {
-          autoAlpha: 1,
-          duration: TRANSITION_SECONDS,
-          ease: TRANSITION_EASE,
-          overwrite: true,
-        });
-      };
-
-      ScrollTrigger.create({
-        trigger: stage,
-        start: "top top",
-        // One viewport of scrolling per step.
-        end: () => `+=${window.innerHeight * steps.length}`,
-        pin: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        // Second pinned section on the page, so it re-measures after the hero
-        // has re-applied its pin — see PIN_REFRESH_PRIORITY in hero-frames.tsx.
-        // 0 is the default, stated here so the ordering is visible from both
-        // ends; sections added below this one go negative.
-        refreshPriority: PIN_REFRESH_PRIORITY,
-        onUpdate: (self) => {
-          const index = Math.min(
-            steps.length - 1,
-            Math.floor(self.progress * steps.length),
-          );
-          if (index === activeRef.current) return;
-          goTo(index, index > activeRef.current ? 1 : -1);
         },
       });
+
+      // Spine: spans the whole timeline so its duration is exactly one unit per
+      // step, and the last step holds to the end of the pin.
+      timeline.to({}, { duration: steps.length });
+
+      for (let index = 0; index < steps.length - 1; index += 1) {
+        const at = index + 1 - TRANSITION_UNITS / 2;
+
+        // Text leaves upward and the next arrives from below. Images hold
+        // their position and only cross-fade.
+        timeline
+          .to(
+            texts[index],
+            {
+              autoAlpha: 0,
+              y: -TRANSITION_SHIFT,
+              duration: TRANSITION_UNITS,
+              ease: TRANSITION_EASE,
+            },
+            at,
+          )
+          .fromTo(
+            texts[index + 1],
+            { autoAlpha: 0, y: TRANSITION_SHIFT },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: TRANSITION_UNITS,
+              ease: TRANSITION_EASE,
+            },
+            at,
+          )
+          .to(
+            images[index],
+            {
+              autoAlpha: 0,
+              duration: TRANSITION_UNITS,
+              ease: TRANSITION_EASE,
+            },
+            at,
+          )
+          .to(
+            images[index + 1],
+            {
+              autoAlpha: 1,
+              duration: TRANSITION_UNITS,
+              ease: TRANSITION_EASE,
+            },
+            at,
+          );
+      }
     }, stage);
 
     return () => context.revert();
@@ -148,7 +184,16 @@ function PinnedSteps({ steps }: { steps: ProcesStep[] }) {
   return (
     <div ref={stageRef} className="flex h-svh items-center">
       <div className={CONTAINER}>
-        <div className="grid grid-cols-2 items-center gap-14">
+        <h2 className="max-w-3xl font-display text-3xl leading-tight font-semibold text-balance text-text md:text-5xl">
+          {heading}
+        </h2>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-text md:text-lg">
+          {intro}
+        </p>
+
+        {/* The image column takes the larger share: 7 of 11 of the space left
+            after the gap works out to ~57% of the stage width at 1440px. */}
+        <div className="mt-10 grid grid-cols-[4fr_7fr] items-center gap-12">
           {/* Every step sits in the same grid cell, so the column is as tall as
               the tallest one and nothing reflows when they swap. */}
           <ol className="grid">
@@ -166,7 +211,7 @@ function PinnedSteps({ steps }: { steps: ProcesStep[] }) {
                 <h3 className="mt-4 font-display text-2xl leading-snug font-semibold text-text md:text-3xl">
                   {step.title}
                 </h3>
-                <p className="mt-4 max-w-md text-base leading-relaxed text-muted-text">
+                <p className="mt-4 text-base leading-relaxed text-muted-text">
                   {step.text}
                 </p>
               </li>
@@ -180,7 +225,12 @@ function PinnedSteps({ steps }: { steps: ProcesStep[] }) {
                 ref={(element) => {
                   imageRefs.current[index] = element;
                 }}
-                className="col-start-1 row-start-1 aspect-[4/3] overflow-hidden rounded-xl"
+                // Height is set outright rather than through an aspect ratio:
+                // an aspect ratio capped by max-height shrinks the width to
+                // match, which would undo the 55% the column is here for. The
+                // image crops instead, and the stage stays inside a short
+                // viewport.
+                className="col-start-1 row-start-1 h-[46svh] max-h-[31rem] min-h-[18rem] w-full overflow-hidden rounded-xl"
               >
                 <Image
                   src={step.src}
@@ -197,7 +247,7 @@ function PinnedSteps({ steps }: { steps: ProcesStep[] }) {
 
         {/* The step number above already says where we are, so the bars are
             decoration and stay out of the accessibility tree. */}
-        <div aria-hidden="true" className="mt-12 flex items-center gap-2">
+        <div aria-hidden="true" className="mt-10 flex items-center gap-2">
           {steps.map((step, index) => (
             <span
               key={step.number}
@@ -214,11 +264,10 @@ function PinnedSteps({ steps }: { steps: ProcesStep[] }) {
 
 function StackedSteps({
   steps,
+  heading,
+  intro,
   animate,
-}: {
-  steps: ProcesStep[];
-  animate: boolean;
-}) {
+}: ProcesStepsProps & { animate: boolean }) {
   const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -235,7 +284,7 @@ function StackedSteps({
         gsap.from(item, {
           opacity: 0,
           y: TRANSITION_SHIFT,
-          duration: TRANSITION_SECONDS,
+          duration: REVEAL_SECONDS,
           ease: TRANSITION_EASE,
           scrollTrigger: { trigger: item, start: "top 85%", once: true },
         });
@@ -247,6 +296,13 @@ function StackedSteps({
 
   return (
     <div className={CONTAINER}>
+      <h2 className="max-w-3xl font-display text-3xl leading-tight font-semibold text-balance text-text md:text-5xl">
+        {heading}
+      </h2>
+      <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-text md:text-lg">
+        {intro}
+      </p>
+
       <ol ref={listRef} className="mt-16 flex flex-col gap-16 md:gap-24">
         {steps.map((step, index) => (
           <li
