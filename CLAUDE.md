@@ -108,9 +108,9 @@ Single page, sections in this order:
 1. Hero — scroll-scrubbed canvas frame sequence
 2. Proces (5 steps) — pinned, one step per scroll beat
 3. Kvalitet — three cards, staggered reveal
-4. Hladnjača / pakovanje — parallax stills + short clip
-5. Isporuka — SVG map of Serbia, **static** (no effect; a video scrub may still land here)
-6. Tradicija — parallax stills, counters
+4. Hladnjača / pakovanje — plain stills, plus the sortiranje and hladnjača scrubs
+5. Isporuka — SVG map of Serbia, **static** (no effect; the kombi scrub lands here)
+6. Tradicija — plain stills, counters
 7. Recenzije — **static.** No horizontal scroll
 8. FAQ — accordion
 9. Kontakt — form, Google map embed, click-to-call
@@ -135,7 +135,7 @@ spend from the effect budget:
 | hero frame sequence | 1. Hero |
 | sortiranje | 4. Hladnjača / pakovanje |
 | hladnjača | 4. Hladnjača / pakovanje |
-| kombi | not assigned yet — ask before placing it |
+| kombi | 5. Isporuka |
 
 **Effects — three, and all three are now spoken for:**
 
@@ -145,15 +145,18 @@ spend from the effect budget:
 | staggered card reveal | 3. Kvalitet | built |
 | counters | 6. Tradicija | to build |
 
-Two candidates were considered and **dropped** — do not build them, and do not
+Three candidates were considered and **dropped** — do not build them, and do not
 propose them again:
 
 - animated SVG map of Serbia with cities lighting up (5. Isporuka)
 - horizontal scroll for the reviews (7. Recenzije)
+- **parallax on stills, anywhere on the page.** A video scrub already is a moving
+  photograph; parallax is a weaker version of the same gesture and dilutes it.
+  Sections 4 and 6 get plain images.
 
-Both sections stay static. If a new effect is ever wanted, one of the three above
-has to give up its slot first — that is a decision for me, not a judgement call to
-make mid-task.
+Isporuka and Recenzije stay static. If a new effect is ever wanted, one of the three
+above has to give up its slot first — that is a decision for me, not a judgement
+call to make mid-task.
 
 ### One element, one tool
 
@@ -171,8 +174,9 @@ Never animate `top`/`left`/`width`/`height`. Only `transform` and `opacity`.
 ### `prefers-reduced-motion` — mandatory, not optional
 
 Every scroll animation needs a fallback. Under reduced motion: no scrub, no pinning,
-no parallax. The hero shows a static poster frame, sections simply appear. The site
-must be fully readable and fully usable with all motion disabled.
+no reveals, no counting. The hero shows a static poster frame, sections simply appear
+with their final values. The site must be fully readable and fully usable with all
+motion disabled.
 
 ---
 
