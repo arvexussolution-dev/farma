@@ -1,15 +1,15 @@
 import Image from "next/image";
 
 import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@/components/ui/card";
+  KvalitetCards,
+  type KvalitetCard,
+} from "@/components/sections/kvalitet-cards";
 import { CONTAINER, SECTION_PADDING } from "@/lib/site";
 
 // Copy: docs/lace-sadrzaj-seo.md §3.
+// KvalitetCards renders the three cards and staggers them in on scroll.
 
-const CARDS = [
+const CARDS: KvalitetCard[] = [
   {
     title: "Higijena i održavanje",
     text: "Redovno čišćenje i održavanje objekata kao stalan deo rada, ne kao povremena akcija.",
@@ -46,24 +46,7 @@ export function Kvalitet() {
           className="mt-12 aspect-[16/9] h-auto w-full rounded-xl object-cover"
         />
 
-        <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {CARDS.map((card) => (
-            <li key={card.title} className="flex">
-              <Card className="w-full bg-cream py-6">
-                <CardHeader className="px-6">
-                  <h3 className="font-display text-xl leading-snug font-semibold text-text">
-                    {card.title}
-                  </h3>
-                </CardHeader>
-                <CardContent className="px-6">
-                  <p className="text-base leading-relaxed text-muted-text">
-                    {card.text}
-                  </p>
-                </CardContent>
-              </Card>
-            </li>
-          ))}
-        </ul>
+        <KvalitetCards cards={CARDS} />
 
         <p className="mt-12 max-w-2xl font-display text-xl leading-snug text-balance text-text md:text-2xl">
           Cilj nam nije samo da jaja proizvedemo, već da ih sačuvamo u uslovima
