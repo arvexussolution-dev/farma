@@ -43,3 +43,9 @@ next-env.d.ts
 # placeholder hero frames — regenerate with
 # node scripts/gen-placeholder-frames.mjs
 /public/frames/hero/
+
+# raw client footage — the ffmpeg pipeline's input, ~72MB of source clips.
+# Stabilised/trimmed intermediates and extracted frames are derived from these,
+# so nothing here belongs in the repo. See docs/video-implementacija.md §2.
+/video-src/
+/work/
