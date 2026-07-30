@@ -162,6 +162,16 @@ Isporuka and Recenzije stay static. If a new effect is ever wanted, one of the t
 above has to give up its slot first — that is a decision for me, not a judgement
 call to make mid-task.
 
+**What the parallax ban does and does not cover.** It bans section effects applied
+to static images — a still that drifts at a different rate than the page to fake
+depth. That is the weaker copy of a video scrub, and it is out.
+
+It does not cover the hero logo layer. The logo is a DOM element sitting above the
+canvas, not a photograph, and its 8–12px drift exists to stop the brain reading it
+as a sticker pasted on the footage — it separates the layer from the scene rather
+than imitating motion the scene already has. That micro-parallax is specified in
+`docs/video-implementacija.md` §5 and stays. It is not an effect from the budget.
+
 ### One element, one tool
 
 GSAP and Motion both write to `style` — if both touch the same element you get
